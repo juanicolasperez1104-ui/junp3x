@@ -23,8 +23,8 @@
 <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/img/corp-viaje.webp" imagesrcset="assets/img/corp-viaje-800.webp 800w, assets/img/corp-viaje.webp 1600w" imagesizes="(max-width:820px) 92vw, 52vw" fetchpriority="high">
-<link rel="stylesheet" href="css/styles.css?v=20261129c">
-<script type="module" src="js/main.js?v=20261129c"></script>
+<link rel="stylesheet" href="css/styles.css?v=20261129d">
+<script type="module" src="js/main.js?v=20261129d"></script>
 <!-- Datos estructurados para buscadores (no se ejecutan) -->
 <script type="application/ld+json">
 {
@@ -86,18 +86,6 @@
       </div>
     </div>
   </div>
-  <!-- Escenario: piezas reales de proyectos publicados -->
-  <div class="hero-stage" id="heroStage">
-    <figure class="win stage-win reveal">
-      <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>corporaciontamehistoriaycultura.co</span></div>
-      <img src="assets/img/corp-viaje.webp" srcset="assets/img/corp-viaje-800.webp 800w, assets/img/corp-viaje.webp 1600w" sizes="(max-width:820px) 92vw, 52vw" alt="Sitio de la Corporación Tame Historia y Cultura, hecho por Junp3x" width="1600" height="1000" fetchpriority="high">
-    </figure>
-    <a class="stage-card reveal" href="#cotizar" data-type="sitio">
-      <small>Sitio completo con animaciones</small>
-      <b id="stagePrice">Desde $100 USD</b>
-      <span>Cotiza en 1 minuto</span>
-    </a>
-  </div>
   <span class="cue" aria-hidden="true"><i></i></span>
 </section>
 
@@ -107,6 +95,7 @@
     <div class="works-track">
 
       <article class="work w-corp">
+        <img class="work-bg" src="assets/img/corp-viaje.webp" srcset="assets/img/corp-viaje-800.webp 800w, assets/img/corp-viaje.webp 1600w" sizes="100vw" alt="Portada del sitio de la Corporación Tame Historia y Cultura" width="1600" height="1000" loading="lazy" data-case-img>
         <div class="work-copy">
           <h2>Corporación Tame Historia y Cultura</h2>
           <div class="actions"><button class="btn btn-main" type="button" data-proj="corp">Ver el caso</button><a class="btn btn-ghost" href="https://corporaciontamehistoriaycultura.co/" target="_blank" rel="noopener noreferrer">corporaciontamehistoriaycultura.co</a></div>
@@ -318,12 +307,12 @@
       <div class="q-prog"><i id="qProg"></i></div>
       <div class="q-build" aria-hidden="true"><svg id="qTower" viewBox="0 0 240 230"></svg><span class="q-tag" id="qTag"></span></div>
       <p class="q-kind">Estimado</p>
-      <div class="q-price" id="qPrice"><span id="qMin">100</span><em>a</em><span id="qMax">130</span><small>USD</small></div>
+      <div class="q-price" id="qPrice"><span id="qMin">$250.000</span><em>a</em><span id="qMax">$330.000</span><small>COP</small></div>
       <ul class="q-lines" id="qLines"></ul>
       <a class="btn btn-wa magnetic" id="qSend" href="https://wa.me/573204108873" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
         Enviar resumen por WhatsApp</a>
-      <p class="q-note">Precios de lanzamiento en dólares. Como referencia, una agencia en Colombia cobra entre 430 y 850 USD por una sola landing page (<a href="https://cangrejodigital.com/diseno-web/cuanto-cuesta-pagina-web-colombia/" target="_blank" rel="noopener noreferrer">Cangrejo Digital, 2026</a>).</p>
+      <p class="q-note">Precios de lanzamiento en pesos colombianos. Como referencia, una agencia en Colombia cobra entre 430 y 850 USD por una sola landing page (<a href="https://cangrejodigital.com/diseno-web/cuanto-cuesta-pagina-web-colombia/" target="_blank" rel="noopener noreferrer">Cangrejo Digital, 2026</a>).</p>
     </aside>
   </div>
 </section>
@@ -366,7 +355,7 @@
 </footer>
 
 <!-- ============ Accesos flotantes ============ -->
-<a class="qmini" id="qmini" href="#qResult"><span>Tu estimado</span><b id="qMiniVal">$100–130 USD</b><em>Ver y enviar</em></a>
+<a class="qmini" id="qmini" href="#qResult"><span>Tu estimado</span><b id="qMiniVal">$250.000 – $330.000</b><em>Ver y enviar</em></a>
 <a class="qdock" id="qdock" href="#cotizar">Cotiza en 1 minuto</a>
 <button type="button" class="ai-fab" id="aiFab" aria-label="Abrir el asistente de Junp3x" aria-controls="chat" aria-expanded="false">
   <svg id="robotFab" aria-hidden="true"></svg>

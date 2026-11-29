@@ -1,13 +1,13 @@
 // Punto de entrada: arma cada parte de la página en orden.
-import { initHero } from './hero.js?v=20261129c';
-import { initMotion } from './motion.js?v=20261129c';
-import { initSections } from './sections.js?v=20261129c';
-import { initScenes } from './scenes.js?v=20261129c';
-import { initQuote } from './quote.js?v=20261129c';
-import { buildLogo } from './logo.js?v=20261129c';
-import { showHero } from './hero.js?v=20261129c';
-import { initAssistant } from './assistant.js?v=20261129c';
-import { initAmbient } from './ambient.js?v=20261129c';
+import { initHero } from './hero.js?v=20261129d';
+import { initMotion } from './motion.js?v=20261129d';
+import { initSections } from './sections.js?v=20261129d';
+import { initScenes } from './scenes.js?v=20261129d';
+import { initQuote } from './quote.js?v=20261129d';
+import { buildLogo } from './logo.js?v=20261129d';
+import { showHero } from './hero.js?v=20261129d';
+import { initAssistant } from './assistant.js?v=20261129d';
+import { initAmbient } from './ambient.js?v=20261129d';
 
 // Cada parte arranca por separado: si una falla en algún navegador, el resto sigue
 // funcionando.

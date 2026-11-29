@@ -1,13 +1,13 @@
 // Lo que sabe el asistente: instrucciones y datos del negocio.
 // Lo usan el navegador (vista previa) y el servidor (functions/api/chat.js), así nunca se desincronizan.
-import { TYPES, EXTRAS, PER_SECTION, RUSH, WHATSAPP, EMAIL } from './pricing.js';
+import { TYPES, EXTRAS, PER_SECTION, RUSH, WHATSAPP, EMAIL, cop } from './pricing.js';
 
 export const LIMITS = { chars: 500, turns: 12, maxTokens: 400 };
 
-const usd = ([a, b]) => `$${a}–${b} USD`;
+const usd = ([a, b]) => `${cop(a)} a ${cop(b)} COP`;
 
 const catalog = () => [
-  ...Object.values(TYPES).map(t => `- ${t.name}: ${usd(t.base)}${t.includes ? ` (incluye ${t.includes} ${t.unit}; cada una extra $${PER_SECTION[0]}–${PER_SECTION[1]})` : ''}`),
+  ...Object.values(TYPES).map(t => `- ${t.name}: ${usd(t.base)}${t.includes ? ` (incluye ${t.includes} ${t.unit}; cada una extra ${cop(PER_SECTION[0])} a ${cop(PER_SECTION[1])})` : ''}`),
   ...Object.values(EXTRAS).map(x => `- Extra (${x.name}): ${usd(x.price)}`),
   `- Entrega rápida: +${Math.round((RUSH - 1) * 100)}% sobre el total`,
 ].join('\n');

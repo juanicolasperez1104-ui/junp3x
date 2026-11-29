@@ -1,6 +1,6 @@
 // Cotizador: calcula el rango de precio, hace preguntas según el servicio, dibuja el proyecto en vivo y arma el mensaje de WhatsApp.
-import { $, $$, reduce, svg, mix, shade, rgba } from './utils.js?v=20261129c';
-import { WHATSAPP, TYPES, EXTRAS, PER_SECTION, RUSH } from './pricing.js?v=20261129c';
+import { $, $$, reduce, svg, mix, shade, rgba } from './utils.js?v=20261129d';
+import { WHATSAPP, TYPES, EXTRAS, PER_SECTION, RUSH, cop } from './pricing.js?v=20261129d';
 
 // Preguntas que cambian según el servicio: no mueven el precio, viajan en el resumen de WhatsApp
 const NEEDS = {
@@ -20,8 +20,8 @@ const el = {
   botWrap: $('#x-botWrap'), d3Wrap: $('#x-3dWrap'), domainWrap: $('#x-dominio').closest('label'),
 };
 const touched = new Set(['type']);
-const round5 = v => Math.round(v / 5) * 5;
-const money = ([a, b]) => (a === b ? `$${a}` : `$${a}–${b}`);
+const round5 = v => Math.round(v / 10000) * 10000;
+const money = ([a, b]) => (a === b ? cop(a) : `${cop(a)} – ${cop(b)}`);
 let shown = [0, 0];
 let needsKey = '';
 
@@ -45,11 +45,11 @@ function renderNeeds(type) {
 }
 
 function countTo(node, from, to) {
-  if (reduce || from === to) { node.textContent = to; return; }
+  if (reduce || from === to) { node.textContent = cop(to); return; }
   const t0 = performance.now();
   const step = t => {
     const k = Math.min(1, (t - t0) / 450), e = 1 - Math.pow(1 - k, 3);
-    node.textContent = Math.round(from + (to - from) * e);
+    node.textContent = cop(from + (to - from) * e);
     if (k < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
@@ -95,7 +95,7 @@ function update() {
   countTo(el.min, shown[0], lo);
   countTo(el.max, shown[1], hi);
   shown = [lo, hi];
-  el.mini.textContent = `$${lo}–${hi} USD`;
+  el.mini.textContent = `${cop(lo)} – ${cop(hi)}`;
   el.lines.replaceChildren(...lines.map(([a, b]) => {
     const li = document.createElement('li');
     const s1 = document.createElement('span'); s1.textContent = a;
@@ -108,7 +108,7 @@ function update() {
   const parts = [`Hola Junp3x, quiero cotizar: ${T.name}${web ? `, ${sections} ${T.unit}` : ''}.`];
   if (needs.length) parts.push(`${needsFor(type).label}: ${needs.join(', ').toLowerCase()}.`);
   if (extrasText.length) parts.push(`Extras: ${extrasText.join(', ')}.`);
-  parts.push(`Entrega: ${fast ? 'en 1 semana' : '2 a 3 semanas'}. Estimado del cotizador: $${lo} a $${hi} USD (precio final por confirmar).`);
+  parts.push(`Entrega: ${fast ? 'en 1 semana' : '2 a 3 semanas'}. Estimado del cotizador: ${cop(lo)} a ${cop(hi)} COP (precio final por confirmar).`);
   el.send.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(parts.join(' '))}`;
   el.progress.style.transform = `scaleX(${Math.min(1, touched.size / 4)})`;
   drawTower(type, web ? sections : 0, chosen, fast);

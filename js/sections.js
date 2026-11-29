@@ -1,6 +1,6 @@
 // Secciones con comportamiento propio: fichas de caso, demo del chatbot y contacto.
-import { $, $$, reduce } from './utils.js?v=20261129c';
-import { buildLogo } from './logo.js?v=20261129c';
+import { $, $$, reduce } from './utils.js?v=20261129d';
+import { buildLogo } from './logo.js?v=20261129d';
 
 /* ---------- Proyectos: ficha del caso con transición desde la imagen ---------- */
 // Solo datos reales de cada proyecto: contexto, necesidad, solución y funcionalidades.

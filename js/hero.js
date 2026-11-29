@@ -1,6 +1,5 @@
 // Portada: título que sube palabra por palabra, escenario con piezas reales y terreno de cubos vivo debajo.
-import { $, $$, reduce, fine, pointer, mix, shade, rgba, BG } from './utils.js?v=20261129c';
-import { TYPES } from './pricing.js?v=20261129c';
+import { $, $$, reduce, fine, pointer, mix, shade, rgba, BG } from './utils.js?v=20261129d';
 
 const EASE = 'cubic-bezier(.23,1,.32,1)';
 const headline = $('#headline');
@@ -177,8 +176,5 @@ function depth() {
 export function initHero() {
   splitWords(headline);
   words = $$('.w>span', headline);
-  // el precio de la tarjeta sale del mismo lugar que el cotizador
-  const price = $('#stagePrice');
-  if (price) price.textContent = `Desde $${TYPES.sitio.base[0]} USD`;
   depth();
 }
