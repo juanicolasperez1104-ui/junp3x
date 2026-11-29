@@ -143,7 +143,7 @@ export function initAssistant() {
   if (fine) {
     // se abre solo cuando el cursor se mueve sobre el botón (no si el botón aparece bajo un cursor quieto)
     ui.toggle.addEventListener('pointermove', () => {
-      if (isOpen() || hoverTimer || !$('#intro').hidden) return;
+      if (isOpen() || hoverTimer) return;
       hoverTimer = setTimeout(() => { hoverTimer = 0; setOpen(true); }, 140);
     });
     const stay = () => { clearTimeout(hoverTimer); hoverTimer = 0; };
