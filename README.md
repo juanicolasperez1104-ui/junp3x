@@ -4,7 +4,7 @@ Sitio estático (HTML, CSS y JavaScript sin librerías externas) con un asistent
 
 ## Diseño
 - Sitio comercial: cada sección responde una duda del visitante y termina en una acción (cotizar, WhatsApp o ver un caso).
-- Recorrido por vistas (js/router.js): Inicio (portada + por qué Junp3x) → Proyectos → Chatbots (demo de Team Hair) → Cómo trabajamos (proceso + preguntas) → Cotizar (cotizador + contacto). Se muestra una vista a la vez; los enlaces #id abren la vista que los contiene, el botón Atrás funciona y en celular hay una barra de secciones abajo. Precios en pesos colombianos (js/pricing.js).
+- Recorrido por vistas (js/router.js): Inicio (portada con fondo de luces + por qué Junp3x) → Proyectos (páginas web + demo del chatbot de Team Hair) → Cómo trabajamos (proceso + preguntas) → Cotizar (cotizador + contacto). Se muestra una vista a la vez; los enlaces #id abren la vista que los contiene, el botón Atrás funciona y en celular hay una barra de secciones abajo. Precios en pesos colombianos (js/pricing.js).
 - Tipografía: Bricolage Grotesque (títulos, peso 700), Geist (textos) y Geist Mono (datos técnicos y precios). Tamaños definidos una sola vez en `:root` de `css/styles.css`.
 - Movimiento: títulos que suben palabra por palabra, botones con texto que rueda y relleno de color, fondo que cambia de tono por sección. Sin pantalla de entrada: la página abre de una vez. Pensado primero para celular: nada depende de la rueda del mouse; los proyectos se deslizan con el dedo o arrastrando con el mouse y el proceso se apila al bajar. Con "reducir movimiento" se quitan los desplazamientos.
 - Contenido real: nada de clientes, cifras ni testimonios inventados. Los precios salen de `js/pricing.js`.

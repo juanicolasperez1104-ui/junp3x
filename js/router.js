@@ -1,10 +1,10 @@
-// Secciones como páginas: el sitio se divide en cinco vistas (Inicio, Proyectos, Chatbots,
-// Cómo trabajamos y Cotizar). Solo se muestra una a la vez; los enlaces internos (#proyectos,
+// Secciones como páginas: el sitio se divide en cuatro vistas (Inicio, Proyectos —páginas web
+// y chatbot—, Cómo trabajamos y Cotizar). Solo se muestra una a la vez; los enlaces internos (#proyectos,
 // #cotizar…) abren la vista que los contiene y el botón "Atrás" del navegador funciona.
-import { $, $$, reduce } from './utils.js?v=20261202a';
+import { $, $$, reduce } from './utils.js?v=20261202b';
 
-const ORDER = ['inicio', 'proyectos', 'chatbots', 'proceso', 'cotizar'];
-const NAMES = { inicio: 'Inicio', proyectos: 'Proyectos', chatbots: 'Chatbots', proceso: 'Cómo trabajamos', cotizar: 'Cotizar' };
+const ORDER = ['inicio', 'proyectos', 'proceso', 'cotizar'];
+const NAMES = { inicio: 'Inicio', proyectos: 'Proyectos', proceso: 'Cómo trabajamos', cotizar: 'Cotizar' };
 
 const sections = $$('main > section[data-view]');
 const next = $('#nextView');
