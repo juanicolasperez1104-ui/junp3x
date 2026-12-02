@@ -1,18 +1,19 @@
 // Punto de entrada: arma cada parte de la página en orden.
-import { initHero } from './hero.js?v=20261129d';
-import { initMotion } from './motion.js?v=20261129d';
-import { initSections } from './sections.js?v=20261129d';
-import { initScenes } from './scenes.js?v=20261129d';
-import { initQuote } from './quote.js?v=20261129d';
-import { buildLogo } from './logo.js?v=20261129d';
-import { showHero } from './hero.js?v=20261129d';
-import { initAssistant } from './assistant.js?v=20261129d';
-import { initAmbient } from './ambient.js?v=20261129d';
+import { initHero } from './hero.js?v=20261202a';
+import { initMotion } from './motion.js?v=20261202a';
+import { initSections } from './sections.js?v=20261202a';
+import { initScenes } from './scenes.js?v=20261202a';
+import { initQuote } from './quote.js?v=20261202a';
+import { buildLogo } from './logo.js?v=20261202a';
+import { showHero } from './hero.js?v=20261202a';
+import { initAssistant } from './assistant.js?v=20261202a';
+import { initAmbient } from './ambient.js?v=20261202a';
+import { initRouter } from './router.js?v=20261202a';
 
 // Cada parte arranca por separado: si una falla en algún navegador, el resto sigue
 // funcionando.
 const safe = fn => { try { fn(); } catch (err) { console.error(err); } };
 safe(() => buildLogo(document.getElementById('logoSmall'), { small: true }));
-[initAmbient, initHero, initMotion, initScenes, initSections, initQuote, initAssistant].forEach(safe);
+[initRouter, initAmbient, initHero, initMotion, initScenes, initSections, initQuote, initAssistant].forEach(safe);
 // sin entrada: la portada aparece de inmediato
 safe(() => { document.querySelector('.brand').classList.add('vt'); showHero(); });

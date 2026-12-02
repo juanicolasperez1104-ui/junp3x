@@ -1,6 +1,6 @@
 // Escenas: vitrina de proyectos (deslizar o arrastrar, cambio automático), proceso que
 // aparece al bajar, color de fondo, menú activo y cursor. Nada depende de la rueda del mouse.
-import { $, $$, reduce, fine, pointer } from './utils.js?v=20261129d';
+import { $, $$, reduce, fine, pointer } from './utils.js?v=20261202a';
 
 /* ---------- Proyectos: vitrina a pantalla completa ---------- */
 // Se desliza con el dedo (o arrastrando con el mouse) y, si nadie la toca, pasa sola
@@ -126,19 +126,8 @@ function cursor() {
   });
 }
 
-/* ---------- Menú: marca la sección que se está viendo ---------- */
-function navSpy() {
-  const links = $$('.nav ul a');
-  const io = new IntersectionObserver(entries => entries.forEach(e => {
-    const link = links.find(a => a.getAttribute('href') === `#${e.target.id}`);
-    if (link) link.classList.toggle('on', e.isIntersecting);
-  }), { rootMargin: '-45% 0px -45% 0px' });
-  links.forEach(a => { const s = $(a.getAttribute('href')); if (s) io.observe(s); });
-}
-
 export function initScenes() {
   tones();
-  navSpy();
   // lo que recibe el foco del teclado aparece aunque su animación de entrada no haya corrido
   document.addEventListener('focusin', e => e.target.closest('.rise, .sx-panel')?.classList.add('seen', 'on'));
   works();

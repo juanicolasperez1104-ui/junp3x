@@ -4,7 +4,7 @@ Sitio estático (HTML, CSS y JavaScript sin librerías externas) con un asistent
 
 ## Diseño
 - Sitio comercial: cada sección responde una duda del visitante y termina en una acción (cotizar, WhatsApp o ver un caso).
-- Recorrido: portada a pantalla completa → proyectos en vitrina a pantalla completa, con la página de cada proyecto de fondo (se desliza o se arrastra y cambia sola cada 25 s) → demo del chatbot (un celular que se usa tocando las opciones, con el flujo real de Team Hair) → por qué Junp3x (3X) → proceso → cotizador → preguntas frecuentes → cierre. Poca información por sección: título, una frase y la acción.
+- Recorrido por vistas (js/router.js): Inicio (portada + por qué Junp3x) → Proyectos → Chatbots (demo de Team Hair) → Cómo trabajamos (proceso + preguntas) → Cotizar (cotizador + contacto). Se muestra una vista a la vez; los enlaces #id abren la vista que los contiene, el botón Atrás funciona y en celular hay una barra de secciones abajo. Precios en pesos colombianos (js/pricing.js).
 - Tipografía: Bricolage Grotesque (títulos, peso 700), Geist (textos) y Geist Mono (datos técnicos y precios). Tamaños definidos una sola vez en `:root` de `css/styles.css`.
 - Movimiento: títulos que suben palabra por palabra, botones con texto que rueda y relleno de color, fondo que cambia de tono por sección. Sin pantalla de entrada: la página abre de una vez. Pensado primero para celular: nada depende de la rueda del mouse; los proyectos se deslizan con el dedo o arrastrando con el mouse y el proceso se apila al bajar. Con "reducir movimiento" se quitan los desplazamientos.
 - Contenido real: nada de clientes, cifras ni testimonios inventados. Los precios salen de `js/pricing.js`.
@@ -20,6 +20,7 @@ Sitio estático (HTML, CSS y JavaScript sin librerías externas) con un asistent
   - `ambient.js`: fondo con luces que emiten ondas.
   - `hero.js`: portada y terreno de cubos.
   - `motion.js`: apariciones escalonadas, botones y menú.
+  - `router.js`: divide el sitio en vistas y maneja el menú, la barra de celular y el paso "Siguiente".
   - `scenes.js`: vitrina de proyectos (cambio automático cada 25 s), entrada del proceso, tono de fondo, menú activo y cursor.
   - `sections.js`: fichas de caso, demo interactiva del chatbot y contacto.
   - `quote.js`: cotizador con preguntas según el servicio.
