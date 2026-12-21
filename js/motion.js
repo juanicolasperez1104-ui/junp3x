@@ -1,5 +1,5 @@
 // Movimiento general: apariciones, botones, barra y menú.
-import { $, $$, reduce, fine, onceVisible, onScroll, svg } from './utils.js?v=20261202b';
+import { $, $$, reduce, fine, onceVisible, onScroll, svg } from './utils.js?v=20261220';
 
 /* ---------- Apariciones: títulos por palabras y bloques por partes ---------- */
 function splitWords(el) {
@@ -40,8 +40,8 @@ function reveals() {
   onceVisible([...parts, ...$$('.sec-title, .contact h2')], el => el.classList.add('seen'), '0px 0px -8% 0px');
 
   // el nombre del pie sube letra por letra
-  const mark = $('.foot-mark');
-  mark.replaceChildren(...[...mark.textContent].map((ch, i) => {
+  const mark = $('.foot-mark'), word = $('.foot-word', mark);
+  word.replaceChildren(...[...word.textContent].map((ch, i) => {
     const s = document.createElement('span');
     s.textContent = ch;
     s.style.setProperty('--i', i);
@@ -65,7 +65,7 @@ function buttons() {
     back.setAttribute('aria-hidden', 'true');
     label.append(front, back);
     const kids = icon ? [icon, label] : [label];
-    if (!icon && b.classList.contains('btn-main') && !b.classList.contains('nav-cta')) {
+    if (!icon && (b.classList.contains('btn-main') || b.classList.contains('btn-neu')) && !b.classList.contains('nav-cta')) {
       const chip = document.createElement('span');
       chip.className = 'btn-chip';
       chip.appendChild(svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, [svg('path', { d: 'M5 12h14M13 6l6 6-6 6' })]));

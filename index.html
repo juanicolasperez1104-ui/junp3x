@@ -23,8 +23,8 @@
 <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/img/corp-viaje.webp" imagesrcset="assets/img/corp-viaje-800.webp 800w, assets/img/corp-viaje.webp 1600w" imagesizes="(max-width:820px) 92vw, 52vw" fetchpriority="high">
-<link rel="stylesheet" href="css/styles.css?v=20261202b">
-<script type="module" src="js/main.js?v=20261202b"></script>
+<link rel="stylesheet" href="css/styles.css?v=20261220">
+<script type="module" src="js/main.js?v=20261220"></script>
 <!-- Datos estructurados para buscadores (no se ejecutan) -->
 <script type="application/ld+json">
 {
@@ -60,13 +60,12 @@
 <canvas class="ambient" id="ambient" aria-hidden="true"></canvas>
 <div class="progress" aria-hidden="true"><i id="progress"></i></div>
 
-</div>
-
 <!-- ============ Navegación ============ -->
 <nav class="nav" id="nav" aria-label="Principal">
-  <a class="brand" href="#inicio" data-nav="inicio" aria-label="Junp3x, inicio"><svg id="logoSmall" aria-hidden="true"></svg><b>Junp3x</b></a>
+  <a class="brand" href="#inicio" aria-label="Junp3x Software Solutions, ir al inicio"><svg id="logoSmall" aria-hidden="true"></svg><span class="lockup"><b>Junp3x</b><small>Software Solutions</small></span></a>
   <ul>
-    <li><a href="#proyectos" data-nav="proyectos">Proyectos</a></li>
+    <li><a href="#inicio" data-nav="inicio">Inicio</a></li>
+    <li><a href="#proyectos" data-nav="proyectos">Portafolio</a></li>
     <li><a href="#proceso" data-nav="proceso">Cómo trabajamos</a></li>
   </ul>
   <a class="nav-cta" href="#cotizar" data-nav="cotizar">Cotizar</a>
@@ -82,53 +81,23 @@
     <h1 id="headline">Transformamos negocios con <span class="hl">tecnología</span></h1>
     <div class="hero-foot">
       <div class="actions reveal">
-        <a class="btn btn-main magnetic" href="#proyectos">Ver proyectos reales</a>
+        <a class="btn btn-neu magnetic" href="#proyectos">Ver proyectos reales</a>
       </div>
     </div>
   </div>
   <span class="cue" aria-hidden="true"><i></i></span>
 </section>
 
-<!-- ============ Proyectos: vitrina a pantalla completa (se desliza y cambia sola cada 25 s) ============ -->
-<section class="works sheet" id="proyectos" data-view="proyectos" data-tone="#0b0f1c" aria-label="Proyectos">
-  <div class="works-pin">
-    <div class="works-track">
-
-      <article class="work w-corp">
-        <img class="work-bg" src="assets/img/corp-viaje.webp" srcset="assets/img/corp-viaje-800.webp 800w, assets/img/corp-viaje.webp 1600w" sizes="100vw" alt="Portada del sitio de la Corporación Tame Historia y Cultura" width="1600" height="1000" loading="lazy" data-case-img>
-        <div class="work-copy">
-          <h2>Corporación Tame Historia y Cultura</h2>
-          <div class="actions"><button class="btn btn-main" type="button" data-proj="corp">Ver el caso</button><a class="btn btn-ghost" href="https://corporaciontamehistoriaycultura.co/" target="_blank" rel="noopener noreferrer">corporaciontamehistoriaycultura.co</a></div>
-        </div>
-      </article>
-
-      <article class="work w-pancita">
-        <img class="work-bg" src="assets/img/shot-pancita.webp" srcset="assets/img/shot-pancita-800.webp 800w, assets/img/shot-pancita.webp 1176w" sizes="100vw" alt="Portada del sitio de Pancita Llena" width="1176" height="862" loading="lazy" data-case-img>
-        <div class="work-copy">
-          <h2>Pancita Llena</h2>
-          <div class="actions"><button class="btn btn-main" type="button" data-proj="pancita">Ver el caso</button></div>
-        </div>
-      </article>
-
-      <article class="work w-cacao">
-        <img class="work-bg" src="assets/img/shot-cacao.webp" srcset="assets/img/shot-cacao-800.webp 800w, assets/img/shot-cacao.webp 1316w" sizes="100vw" alt="Portada del sitio Cacao Tame" width="1316" height="700" loading="lazy" data-case-img>
-        <div class="work-copy">
-          <h2>Cacao Tame</h2>
-          <div class="actions"><button class="btn btn-main" type="button" data-proj="cacao">Ver el caso</button></div>
-        </div>
-      </article>
-
-      <article class="work w-next">
-        <div class="work-copy">
-          <h2>Tu negocio puede ser el siguiente</h2>
-          <div class="actions"><a class="btn btn-main magnetic" href="#cotizar">Cotizar ahora</a></div>
-        </div>
-        <svg id="logoNext" class="work-logo" aria-hidden="true"></svg>
-      </article>
-
+<!-- ============ Portafolio: portada de la Corporación con parallax ============ -->
+<section class="works sheet" id="proyectos" data-view="proyectos" data-tone="#0b0f1c" aria-label="Portafolio">
+  <article class="work w-corp" id="corpCover">
+    <div class="work-layer work-depth" aria-hidden="true"><img src="assets/img/corp-puertas-800.webp" alt="" width="800" height="500" loading="lazy"></div>
+    <img class="work-bg" src="assets/img/corp-viaje.webp" srcset="assets/img/corp-viaje-800.webp 800w, assets/img/corp-viaje.webp 1600w" sizes="100vw" alt="Portada del sitio de la Corporación Tame Historia y Cultura" width="1600" height="1000" data-case-img>
+    <div class="work-copy">
+      <h2>Corporación Tame Historia y Cultura</h2>
+      <div class="actions"><button class="btn btn-main" type="button" data-proj="corp">Ver el caso</button><a class="btn btn-ghost" href="https://corporaciontamehistoriaycultura.co/" target="_blank" rel="noopener noreferrer">Abrir el sitio</a></div>
     </div>
-    <div class="works-timer" aria-hidden="true"><i id="worksTimer"></i></div>
-  </div>
+  </article>
 </section>
 
 <dialog class="case" id="caseDlg" aria-labelledby="caseTitle">
@@ -144,20 +113,37 @@
   </div>
 </dialog>
 
-<!-- ============ Chatbots: celular con la demo de Team Hair que se puede usar tocando ============ -->
+<!-- ============ Chatbot: iPhone con la conversación de Team Hair, se usa tocando o escribiendo ============ -->
 <section class="bot sheet" id="chatbots" data-view="proyectos" data-tone="#0b1d15">
   <div class="bot-in">
     <div class="bot-copy">
       <h2 class="sec-title">Así atiende un chatbot de Junp3x</h2>
-      <p class="sec-sub">Pruébalo: toca las opciones del celular y agenda una cita como un cliente de Team Hair.</p>
-      <div class="actions"><a class="btn btn-main" href="#cotizar" data-type="chatbot">Quiero uno para mi negocio</a><button class="btn btn-ghost" type="button" data-open-chat>Probar el asistente de esta página</button></div>
+      <div class="actions"><a class="btn btn-glass" href="#cotizar" data-type="chatbot">Quiero uno para mi negocio</a><button class="btn btn-glass" type="button" data-open-chat>Probar el asistente de esta página</button></div>
     </div>
     <div class="bot-media">
-      <div class="phone">
-        <div class="wa" id="waDemo">
-          <header class="wa-head"><span class="wa-avatar" aria-hidden="true">TH</span><div><b>Team Hair</b><small>Cuenta de empresa · asistente automático</small></div></header>
-          <div class="wa-log" id="waLog" role="log" aria-live="polite" aria-label="Conversación de demostración"></div>
-          <div class="wa-opts" id="waOpts" aria-label="Opciones"></div>
+      <div class="iphone">
+        <span class="iphone-btn b-action" aria-hidden="true"></span><span class="iphone-btn b-up" aria-hidden="true"></span><span class="iphone-btn b-down" aria-hidden="true"></span><span class="iphone-btn b-power" aria-hidden="true"></span>
+        <div class="iphone-screen">
+          <div class="ios-bar" aria-hidden="true"><b>9:41</b><span class="island"></span><span class="ios-icons"><i class="sig"></i><i class="wifi"></i><i class="bat"></i></span></div>
+          <div class="wa" id="waDemo">
+            <header class="wa-head">
+              <svg class="wa-back" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+              <span class="wa-avatar" aria-hidden="true">TH</span>
+              <div class="wa-who"><b>Team Hair <svg class="wa-verified" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 22l-2.4-1.8-3 .2-.9-2.9-2.5-1.7 1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2z"/><path class="tick" d="M8 12.2l2.6 2.6L16 9.4"/></svg></b><small id="waStatus">en línea</small></div>
+              <svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="12" height="11" rx="2.5"/><path d="M15 10.5l5-3v9l-5-3"/></svg>
+              <svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg>
+            </header>
+            <div class="wa-log" id="waLog" role="log" aria-live="polite" aria-label="Conversación de demostración con el chatbot de Team Hair">
+              <p class="wa-day">Hoy</p>
+              <p class="wa-sys">🔒 Los mensajes son de demostración: nada sale de esta página.</p>
+            </div>
+            <form class="wa-input" id="waForm" autocomplete="off">
+              <label class="sr-only" for="waText">Escríbele al chatbot</label>
+              <div class="wa-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><circle cx="9" cy="10" r=".6"/><circle cx="15" cy="10" r=".6"/></svg><input id="waText" maxlength="120" placeholder="Mensaje" enterkeyhint="send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 7.5l-7.8 7.8a2 2 0 0 0 2.8 2.8l8.2-8.2a3.5 3.5 0 0 0-5-5L6.4 13.2a5 5 0 0 0 7 7l6-6"/></svg></div>
+              <button type="submit" aria-label="Enviar mensaje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg></button>
+            </form>
+          </div>
+          <span class="ios-home" aria-hidden="true"></span>
         </div>
       </div>
     </div>
@@ -240,7 +226,7 @@
           <path class="cur" d="M0 0v30l8-8 6 14 6-3-6-13h11z"/>
         </svg>
       </article>
-      <article class="sx-panel tone-sky">
+      <article class="sx-panel tone-deep">
         <div class="sx-text"><h3>Construimos</h3><p>Programamos y probamos en celular y computador.</p></div>
         <svg class="sx-art art-build" viewBox="0 0 240 240" aria-hidden="true">
           <g class="cube c1"><path class="ct" d="M120 150l44 22-44 22-44-22z"/><path class="cl" d="M76 172l44 22v40l-44-22z"/><path class="cr" d="M164 172l-44 22v40l44-22z"/></g>
@@ -347,20 +333,15 @@
 
 </main>
 
-<!-- ============ Siguiente sección (el texto lo pone js/router.js) ============ -->
-<div class="next-view wrap" id="nextView"><a href="#proyectos"><small>Siguiente</small><b>Proyectos</b><span aria-hidden="true">→</span></a></div>
-
 <footer class="footer wrap">
-  <p class="foot-mark" aria-hidden="true">Junp3x</p>
-  <div class="foot-row">
-    <nav class="foot-nav" aria-label="Pie de página"><a href="#inicio">Inicio</a><a href="#proyectos">Proyectos</a><a href="#proceso">Cómo trabajamos</a><a href="#cotizar">Cotizar</a></nav>
-  </div>
+  <a class="btn btn-neu to-home" href="#inicio">Volver al inicio</a>
+  <p class="foot-mark" aria-label="Junp3x Software Solutions"><span class="foot-word" aria-hidden="true">Junp3x</span><span class="foot-tag" aria-hidden="true">Software Solutions</span></p>
 </footer>
 
 <!-- ============ Barra de secciones (celular) ============ -->
 <nav class="tabs" aria-label="Secciones">
   <a href="#inicio" data-nav="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Inicio</a>
-  <a href="#proyectos" data-nav="proyectos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>Proyectos</a>
+  <a href="#proyectos" data-nav="proyectos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>Portafolio</a>
   <a href="#proceso" data-nav="proceso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V13h4v6M10 19V8h4v11M15 19V4h4v15"/></svg>Proceso</a>
   <a href="#cotizar" data-nav="cotizar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>Cotizar</a>
 </nav>

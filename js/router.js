@@ -1,13 +1,11 @@
-// Secciones como páginas: el sitio se divide en cuatro vistas (Inicio, Proyectos —páginas web
-// y chatbot—, Cómo trabajamos y Cotizar). Solo se muestra una a la vez; los enlaces internos (#proyectos,
+// Secciones como páginas: el sitio se divide en cuatro vistas (Inicio, Portafolio —la Corporación
+// y el chatbot—, Cómo trabajamos y Cotizar). Solo se muestra una a la vez; los enlaces internos (#proyectos,
 // #cotizar…) abren la vista que los contiene y el botón "Atrás" del navegador funciona.
-import { $, $$, reduce } from './utils.js?v=20261202b';
+import { $, $$, reduce } from './utils.js?v=20261220';
 
 const ORDER = ['inicio', 'proyectos', 'proceso', 'cotizar'];
-const NAMES = { inicio: 'Inicio', proyectos: 'Proyectos', proceso: 'Cómo trabajamos', cotizar: 'Cotizar' };
 
 const sections = $$('main > section[data-view]');
-const next = $('#nextView');
 let current = '';
 
 const viewOf = id => {
@@ -33,14 +31,6 @@ function render(view) {
     a.classList.toggle('on', on);
     if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
-  // al final de cada vista, un paso claro hacia la siguiente
-  const i = ORDER.indexOf(view);
-  const after = ORDER[i + 1];
-  next.hidden = !after;
-  if (after) {
-    $('a', next).href = `#${after}`;
-    $('b', next).textContent = NAMES[after];
-  }
   // las piezas que miden su tamaño (vitrina, lienzos) se recalculan al aparecer
   dispatchEvent(new Event('resize'));
 }
@@ -60,8 +50,9 @@ function go(id, { push = true, smooth = true } = {}) {
     render(view);
     land();
     // el foco va al comienzo de la vista para quien navega con teclado o lector de pantalla
+    // (sin marco visible: el título no debe verse "seleccionado")
     const heading = $('h1, h2', sections.find(s => !s.hidden));
-    if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+    if (heading) { heading.tabIndex = -1; heading.classList.add('silent-focus'); heading.focus({ preventScroll: true, focusVisible: false }); }
   };
   if (document.startViewTransition && !reduce && smooth) document.startViewTransition(swap);
   else swap();

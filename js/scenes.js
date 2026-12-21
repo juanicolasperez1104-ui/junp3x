@@ -1,90 +1,37 @@
-// Escenas: vitrina de proyectos (deslizar o arrastrar, cambio automático), proceso que
-// aparece al bajar, color de fondo, menú activo y cursor. Nada depende de la rueda del mouse.
-import { $, $$, reduce, fine, pointer } from './utils.js?v=20261202b';
+// Escenas: portada del portafolio con parallax, proceso que aparece al bajar, color de fondo,
+// menú activo y cursor. Nada depende de la rueda del mouse.
+import { $, $$, reduce, fine, pointer } from './utils.js?v=20261220';
 
-/* ---------- Proyectos: vitrina a pantalla completa ---------- */
-// Se desliza con el dedo (o arrastrando con el mouse) y, si nadie la toca, pasa sola
-// al siguiente proyecto cada 25 s. Cada capa se mueve a otra velocidad al cambiar.
-const AUTO_MS = 25000;
+/* ---------- Portafolio: portada de la Corporación con parallax ---------- */
+// Al bajar, cada capa se mueve a otra velocidad: la página de fondo va lenta, la ventana
+// del medio un poco más rápida y el título se adelanta y se desvanece. Con el mouse, las
+// capas también se inclinan levemente hacia el puntero.
 function works() {
-  const sec = $('#proyectos'), track = $('.works-track', sec), panels = $$('.work', sec), timer = $('#worksTimer');
-  let cur = -1, raf = 0, inView = false, clock = 0, anim = null;
-
-  const go = i => {
-    const k = (i + panels.length) % panels.length;
-    track.scrollTo({ left: panels[k].offsetLeft, behavior: reduce ? 'instant' : 'smooth' });
-  };
-
-  // cuenta regresiva visible como una línea fina; se reinicia con cada cambio
-  const restart = () => {
-    clearTimeout(clock);
-    anim?.cancel();
-    if (reduce || !inView || document.hidden) return;
-    anim = timer.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: AUTO_MS, easing: 'linear', fill: 'forwards' });
-    clock = setTimeout(() => go(cur + 1), AUTO_MS);
-  };
-
-  sec.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
-  });
-
-  // marca el proyecto visible y desplaza cada capa según qué tan centrado está
+  const cover = $('#corpCover');
+  if (!cover) return;
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) cover.classList.add('seen'); }, { threshold: .25 });
+  io.observe(cover);
+  if (reduce) return;
+  let raf = 0, mx = 0, my = 0;
   const paint = () => {
     raf = 0;
-    const x = track.scrollLeft, w = track.clientWidth || 1;
-    const idx = Math.round(x / w);
-    panels.forEach(p => {
-      const off = (p.offsetLeft - x) / w;
-      if (!reduce) p.style.setProperty('--sx', Math.max(-1.2, Math.min(1.2, off)).toFixed(3));
-      if (inView && Math.abs(off) < .5) p.classList.add('seen');
-    });
-    if (idx === cur) return;
-    cur = idx;
-    panels.forEach((p, i) => p.toggleAttribute('inert', i !== idx));
-    restart();
+    const r = cover.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    // 0 cuando la portada está arriba, 1 cuando ya salió de la pantalla
+    const p = Math.max(-1, Math.min(1, -r.top / (r.height || 1)));
+    cover.style.setProperty('--p', p.toFixed(4));
+    cover.style.setProperty('--mx', mx.toFixed(3));
+    cover.style.setProperty('--my', my.toFixed(3));
   };
-  // mientras se desliza, las piezas siguen al dedo sin retraso
-  let idle = 0;
-  track.addEventListener('scroll', () => {
-    if (!raf) raf = requestAnimationFrame(paint);
-    track.classList.add('moving');
-    clearTimeout(idle);
-    idle = setTimeout(() => track.classList.remove('moving'), 160);
-  }, { passive: true });
-  addEventListener('resize', () => { cur = -1; paint(); });
-  document.addEventListener('visibilitychange', restart);
+  const queue = () => { if (!raf) raf = requestAnimationFrame(paint); };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  if (fine) cover.addEventListener('pointermove', e => {
+    mx = e.clientX / innerWidth - .5;
+    my = e.clientY / innerHeight - .5;
+    queue();
+  });
   paint();
-  new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (inView) paint(); restart(); }, { threshold: .35 }).observe(track);
-
-  // con el mouse: arrastrar de lado a lado, como con el dedo
-  let drag = null;
-  track.addEventListener('pointerdown', e => {
-    if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('a, button')) return;
-    e.preventDefault(); // sin esto el navegador arrastra la imagen en vez del carrusel
-    drag = { x: e.clientX, left: track.scrollLeft, moved: false };
-    track.classList.add('dragging');
-  });
-  addEventListener('pointermove', e => {
-    if (!drag) return;
-    const dx = e.clientX - drag.x;
-    if (Math.abs(dx) > 4) drag.moved = true;
-    track.scrollLeft = drag.left - dx;
-  });
-  track.addEventListener('dragstart', e => e.preventDefault());
-  const release = e => {
-    if (!drag) return;
-    const dx = e.clientX - drag.x, w = track.clientWidth;
-    track.classList.remove('dragging');
-    const base = Math.round(drag.left / w);
-    go(Math.abs(dx) > w * .12 ? base + (dx < 0 ? 1 : -1) : base);
-    // un arrastre no abre la ficha del proyecto
-    if (drag.moved) track.addEventListener('click', ev => ev.stopPropagation(), { capture: true, once: true });
-    drag = null;
-  };
-  addEventListener('pointerup', release);
-  addEventListener('pointercancel', release);
-
 }
 
 /* ---------- Proceso: cada paso entra al llegar a él y se apila sobre el anterior ---------- */

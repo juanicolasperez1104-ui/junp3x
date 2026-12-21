@@ -20,10 +20,18 @@ const text = (body, status = 200) => new Response(body, {
 
 const configured = env => env.WA_VERIFY_TOKEN && env.WA_APP_SECRET && env.WA_TOKEN && env.WA_PHONE_ID && (env.ANTHROPIC_API_KEY || env.AI);
 
+// Compara dos textos sin revelar por el tiempo de respuesta cuántos caracteres coinciden.
+function sameSecret(a, b) {
+  const x = new TextEncoder().encode(a), y = new TextEncoder().encode(b);
+  let diff = x.length ^ y.length;
+  for (let i = 0; i < Math.max(x.length, y.length); i++) diff |= (x[i] || 0) ^ (y[i] || 0);
+  return diff === 0;
+}
+
 export function onRequestGet({ request, env }) {
   const q = new URL(request.url).searchParams;
   if (!env.WA_VERIFY_TOKEN) return text('not_configured', 503);
-  return q.get('hub.mode') === 'subscribe' && q.get('hub.verify_token') === env.WA_VERIFY_TOKEN
+  return q.get('hub.mode') === 'subscribe' && sameSecret(q.get('hub.verify_token') || '', env.WA_VERIFY_TOKEN)
     ? text(q.get('hub.challenge') || '')
     : text('forbidden', 403);
 }

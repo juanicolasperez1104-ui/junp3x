@@ -1,6 +1,6 @@
 // Secciones con comportamiento propio: fichas de caso, demo del chatbot y contacto.
-import { $, $$, reduce } from './utils.js?v=20261202b';
-import { buildLogo } from './logo.js?v=20261202b';
+import { $, $$, reduce } from './utils.js?v=20261220';
+import { buildLogo } from './logo.js?v=20261220';
 
 /* ---------- Proyectos: ficha del caso con transición desde la imagen ---------- */
 // Solo datos reales de cada proyecto: contexto, necesidad, solución y funcionalidades.
@@ -13,26 +13,6 @@ const PROJECTS = {
     features: ['Reloj de bolsillo en 3D', 'Línea de tiempo con puertas por épocas', 'Libros que giran y el sonido del cuatro llanero', 'Panel de edición y aportes de la comunidad'],
     tech: 'HTML, CSS, JavaScript, Three.js y Supabase',
     link: 'https://corporaciontamehistoriaycultura.co/',
-    quote: 'sitio',
-  },
-  pancita: {
-    title: 'Pancita Llena',
-    context: 'Restaurante que recibe sus pedidos por WhatsApp.',
-    need: 'Tomar pedidos sin una cadena de mensajes para saber qué hay, cuánto vale y cómo lo quiere el cliente.',
-    solution: 'Un menú digital donde el cliente arma su plato y envía el pedido completo al WhatsApp del restaurante.',
-    features: ['Menú por categorías', 'Carrito con total en tiempo real', 'Pedido a la mesa o a domicilio', 'Mensaje de WhatsApp con el pedido listo'],
-    tech: 'HTML, CSS, JavaScript y GitHub Pages',
-    link: 'https://juanicolasperez1104-ui.github.io/Pancita-llena/',
-    quote: 'pedidos',
-  },
-  cacao: {
-    title: 'Cacao Tame',
-    context: 'Sitio que acompaña al monumento del cacao en Tame, Arauca.',
-    need: 'Contar la historia del cultivo de forma clara y visual para cualquier visitante.',
-    solution: 'Un sitio con línea de tiempo que va del bosque a la exportación.',
-    features: ['Línea de tiempo con datos clave', 'Incluye la Ley 2464 de 2025', 'Diseño pensado para el celular'],
-    tech: 'HTML, CSS, JavaScript y GitHub Pages',
-    link: 'https://juanicolasperez1104-ui.github.io/Cacao-tame/',
     quote: 'sitio',
   },
 };
@@ -106,71 +86,122 @@ function projects() {
   dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });
 }
 
-/* ---------- Soluciones: pestañas accesibles (clic, flechas, Inicio y Fin) ---------- */
-/* ---------- Demo del chatbot: un celular que se puede usar ---------- */
+/* ---------- Demo del chatbot: un iPhone con WhatsApp que se puede usar ---------- */
 // Recrea el flujo real del bot de Team Hair (sedes, servicios y mensajes tomados del bot
-// publicado). Todo pasa en la página: no se envía nada a ningún lado.
+// publicado). Se usa tocando los botones o escribiendo. Todo pasa en la página: no se envía
+// nada a ningún lado y el texto se muestra siempre como texto (nunca como HTML).
 const SEDES = ['Av. Suba', 'Éxito Colina', 'Salitre', 'Vidall y Beto', 'Gran Estación'];
 const SERVICIOS = [['Corte de barbería', '$25.000', '40 min'], ['Arreglo de barba', '$18.000', '30 min']];
 const CATEGORIAS = ['Peluquería · 5 servicios', 'Barbería · 2 servicios', 'Uñas · 2 servicios', 'Cejas y pestañas · 1 servicio', 'Estética · 2 servicios', 'Spa · 2 servicios'];
 const HORAS = { 'Mañana': ['9:00 a. m.', '10:00 a. m.', '11:00 a. m.'], 'Tarde': ['2:00 p. m.', '3:00 p. m.', '4:00 p. m.'] };
+const norm = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 function demo() {
-  const log = $('#waLog'), opts = $('#waOpts');
+  const log = $('#waLog'), form = $('#waForm'), input = $('#waText'), status = $('#waStatus');
   if (!log) return;
   const cita = {};
-  let token = 0;
+  let token = 0, choices = [];
+
+  const now = () => new Date().toLocaleTimeString('es-CO', { hour: 'numeric', minute: '2-digit' });
+  const scroll = () => log.scrollTo({ top: log.scrollHeight, behavior: reduce ? 'instant' : 'smooth' });
+  // quita los botones de la respuesta anterior: en WhatsApp solo se usan una vez
+  const lockOld = () => $$('.wa-btns button', log).forEach(b => { b.disabled = true; });
 
   const bubble = (text, who) => {
-    const p = document.createElement('p');
+    const p = document.createElement('div');
     p.className = `wa-msg ${who}`;
-    p.textContent = text;
+    const t = document.createElement('span');
+    t.className = 'wa-text';
+    t.textContent = text;
+    const meta = document.createElement('span');
+    meta.className = 'wa-meta';
+    meta.textContent = now();
+    if (who === 'out') {
+      const ticks = document.createElement('i');
+      ticks.className = 'wa-ticks';
+      ticks.setAttribute('aria-hidden', 'true');
+      meta.append(ticks);
+      setTimeout(() => ticks.classList.add('read'), reduce ? 0 : 500);
+    }
+    p.append(t, meta);
     log.append(p);
-    log.scrollTo({ top: log.scrollHeight, behavior: reduce ? 'instant' : 'smooth' });
+    scroll();
+    return p;
   };
-  // el bot "escribe" un momento antes de responder
-  const say = (lines, choices) => {
+
+  // el bot "escribe" un momento antes de responder, como en WhatsApp
+  const say = (lines, opts) => {
     const my = ++token;
-    opts.replaceChildren();
-    const typing = document.createElement('p');
+    lockOld();
+    choices = opts;
+    status.textContent = 'escribiendo…';
+    const typing = document.createElement('div');
     typing.className = 'wa-msg in wa-typing';
-    typing.textContent = 'escribiendo…';
+    typing.setAttribute('aria-label', 'escribiendo');
+    typing.append(document.createElement('i'), document.createElement('i'), document.createElement('i'));
     log.append(typing);
-    log.scrollTo({ top: log.scrollHeight });
+    scroll();
     setTimeout(() => {
       if (my !== token) return;
       typing.remove();
-      lines.forEach(l => bubble(l, 'in'));
-      opts.replaceChildren(...choices.map(([label, next]) => {
+      status.textContent = 'en línea';
+      let last;
+      lines.forEach(l => { last = bubble(l, 'in'); });
+      // botones de respuesta pegados al último mensaje, como los botones interactivos de WhatsApp
+      const box = document.createElement('div');
+      box.className = 'wa-btns';
+      box.append(...opts.map(([label, next]) => {
         const b = document.createElement('button');
         b.type = 'button';
         b.textContent = label;
-        b.addEventListener('click', () => { bubble(label, 'out'); next(label); });
+        b.addEventListener('click', () => pick(label, next));
         return b;
       }));
-    }, reduce ? 0 : 650);
+      last.after(box);
+      scroll();
+    }, reduce ? 0 : 750);
   };
+  const pick = (label, next) => { bubble(label, 'out'); next(label); };
 
   const menu = () => say(['¡Hola! 👋 Bienvenid@ a Team Hair ✨ Soy el asistente virtual y te ayudo a agendar tu cita en segundos, a cualquier hora.', '¿Qué quieres hacer?'], [
     ['📅 Agendar cita', sede],
-    ['💇 Ver servicios', () => say(['Estas son nuestras categorías:', CATEGORIAS.join('\n')], [['📅 Agendar cita', sede], ['Volver al menú', menu]])],
-    ['📍 Sedes y horarios', () => say(['Nuestras sedes:', SEDES.join('\n')], [['📅 Agendar cita', sede], ['Volver al menú', menu]])],
-    ['🙋 Hablar con una persona', () => say(['Listo, una persona del equipo de Team Hair te responde por este chat. (En la demo termina aquí.)'], [['Volver al menú', menu]])],
+    ['💇 Ver servicios', () => say(['Estas son nuestras categorías:\n' + CATEGORIAS.join('\n')], [['📅 Agendar cita', sede], ['↩️ Menú', menu]])],
+    ['📍 Sedes y horarios', sedes],
+    ['🙋 Hablar con una persona', () => say(['Listo, una persona del equipo de Team Hair te responde por este chat. (En la demo termina aquí.)'], [['↩️ Menú', menu]])],
   ]);
+  const sedes = () => say(['Nuestras sedes:\n' + SEDES.join('\n')], [['📅 Agendar cita', sede], ['↩️ Menú', menu]]);
   const sede = () => say(['¿En qué sede quieres tu cita?'], SEDES.map(s => [s, v => { cita.sede = v; servicio(); }]));
   const servicio = () => say(['Barbería: elige el servicio.'], SERVICIOS.map(([n, precio, dur]) => [`${n} · ${precio}`, () => { cita.servicio = n; cita.precio = precio; cita.dur = dur; profesional(); }]));
   const profesional = () => say(['¿Con quién quieres tu cita? Si tienes un profesional favorito, elígelo.'], [['Julián', v => { cita.pro = v; dia(); }], ['El primero disponible', () => { cita.pro = 'el primero disponible'; dia(); }]]);
   const dia = () => say(['¿Qué día te queda bien?'], [['Hoy', v => { cita.dia = v; momento(); }], ['Mañana', v => { cita.dia = v; momento(); }]]);
   const momento = () => say([`Para ${cita.dia.toLowerCase()} hay horarios libres. ¿En qué momento del día?`], Object.keys(HORAS).map(m => [m, () => hora(m)]));
   const hora = m => say(['Elige la hora:'], HORAS[m].map(h => [h, () => { cita.hora = h; confirmar(); }]));
-  const confirmar = () => say([`${cita.servicio}\n👤 ${cita.pro}\n📍 Sede ${cita.sede}\n📅 ${cita.dia}, ${cita.hora}\n💲 ${cita.precio} · ${cita.dur} aprox.`, '¿La confirmo?'], [['✅ Confirmar', listo], ['✏️ Cambiar algo', sede], ['Volver al menú', menu]]);
-  const listo = () => say([`¡Listo! ✅ Tu cita quedó agendada: ${cita.dia.toLowerCase()} a las ${cita.hora} con ${cita.pro} en la sede ${cita.sede}.`, 'Te enviaré un recordatorio 1 hora antes. Si necesitas cambiarla, escribe "menú".'], [['⏰ Ver el recordatorio', recordatorio], ['Volver al menú', menu]]);
+  const confirmar = () => say([`${cita.servicio}\n👤 ${cita.pro}\n📍 Sede ${cita.sede}\n📅 ${cita.dia}, ${cita.hora}\n💲 ${cita.precio} · ${cita.dur} aprox.`, '¿La confirmo?'], [['✅ Confirmar', listo], ['✏️ Cambiar algo', sede], ['↩️ Menú', menu]]);
+  const listo = () => say([`¡Listo! ✅ Tu cita quedó agendada: ${cita.dia.toLowerCase()} a las ${cita.hora} con ${cita.pro} en la sede ${cita.sede}.`, 'Te enviaré un recordatorio 1 hora antes. Si necesitas cambiarla, escribe "menú".'], [['⏰ Ver el recordatorio', recordatorio], ['↩️ Menú', menu]]);
   const recordatorio = () => say([`⏰ Recordatorio de Team Hair\nHola, tu cita de ${cita.servicio.toLowerCase()} es en 1 hora (${cita.hora}) en la sede ${cita.sede}. ¿Nos confirmas tu asistencia?`], [
-    ['👍 Ahí estaré', () => say(['¡Te esperamos! 💈'], [['Reiniciar la demo', restart]])],
+    ['👍 Ahí estaré', () => say(['¡Te esperamos! 💈'], [['🔄 Reiniciar la demo', restart]])],
     ['🔁 Reprogramar', sede],
-    ['❌ Cancelar', () => say(['Cita cancelada. El horario quedó libre para otro cliente.'], [['Reiniciar la demo', restart]])],
+    ['❌ Cancelar', () => say(['Cita cancelada. El horario quedó libre para otro cliente.'], [['🔄 Reiniciar la demo', restart]])],
   ]);
-  const restart = () => { log.replaceChildren(); menu(); };
+  const restart = () => { $$('.wa-msg, .wa-btns', log).forEach(n => n.remove()); bubble('Hola', 'out'); menu(); };
+
+  // lo que la persona escribe: si coincide con un botón lo usa; si no, entiende palabras clave
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const text = input.value.replace(/\s+/g, ' ').trim().slice(0, 120);
+    if (!text) return;
+    input.value = '';
+    const q = norm(text);
+    const hit = choices.find(([label]) => { const l = norm(label); return l.includes(q) || q.includes(l.replace(/^[^a-z0-9$]+/, '')); });
+    bubble(text, 'out');
+    if (hit) return hit[1](hit[0]);
+    if (/menu|hola|buen|inicio/.test(q)) return menu();
+    if (/cita|agend|reserv|turno/.test(q)) return sede();
+    if (/sede|donde|direcc|horario/.test(q)) return sedes();
+    if (/precio|cuanto|valor|servicio|corte|barba/.test(q)) return servicio();
+    if (/persona|asesor|humano/.test(q)) return say(['Listo, una persona del equipo de Team Hair te responde por este chat. (En la demo termina aquí.)'], [['↩️ Menú', menu]]);
+    say(['No entendí bien 🙈 Toca una de las opciones o escribe "menú".'], choices.length ? choices : [['↩️ Menú', menu]]);
+  });
 
   // arranca cuando el celular aparece en pantalla, como si el cliente escribiera "Hola"
   new IntersectionObserver(([e], io) => {
@@ -183,7 +214,6 @@ function demo() {
 
 /* ---------- Contacto: el logo se arma al llegar y se copia el correo ---------- */
 function contact() {
-  buildLogo($('#logoNext'));
   const logo = buildLogo($('#logoEnd'));
   if (!reduce) {
     const scatter = logo.groups.map(() => ({ x: (Math.random() - .5) * 260, y: (Math.random() - .5) * 200 - 60, r: (Math.random() - .5) * 120 }));
